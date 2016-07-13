@@ -1,7 +1,12 @@
-###Swift
+# SambaPlayer SDK
 
-https://www.weheartswift.com/variables-constants-basic-operations/
+**DOCUMENTAÇÕES**
 
-###Tips
+* [Guia de uso]()
+* [Referência de classes]()
+* [Deploy]()
 
-Ao **adicionar** novos assets em módulos do projeto (`pod 'xxx', :path => 'xxx/xxx/'`), fechar o projeto e executar `pod install` novamente.
+**QUALIDADE**
+
+* [Compatibilidade]()
+* [Cenários de Testes]()
