@@ -3,8 +3,7 @@
 **DOCUMENTAÇÕES**
 
 * [Guia de uso]()
-* [Referência de classes]()
-* [Deploy]()
+* [Referência de classes](http://sambatech.github.io/player_sdk_ios/)
 
 **QUALIDADE**
 
