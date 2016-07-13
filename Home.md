@@ -8,5 +8,5 @@
 
 **QUALIDADE**
 
-* [Compatibilidade]()
+* [Compatibilidade](https://github.com/sambatech/player_sdk_ios/wiki/Compatibilidade)
 
