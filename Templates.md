@@ -5,27 +5,27 @@
 All changes can be found in this [milestone](https://github.com/sambatech/player_sdk_ios/link-to-milestone).
 
 ### Added
-- Description of a relevant change (story, task or commit)
+- Description of some relevant commits, stories or tasks
 - Another description
 - ...
 
 ### Updated
-- Description of a relevant change (story, task or commit)
+- Description of some relevant commits, stories or tasks
 - Another description
 - ...
 
 ### Fixed
-- Description of a relevant change (story, task or commit)
+- Description of some relevant commits, stories or tasks
 - Another description
 - ...
 
 ### Deprecated
-- Description of a relevant change (story, task or commit)
+- Description of some relevant commits, stories or tasks
 - Another description
 - ...
 
 ### Removed
-- Description of a relevant change (story, task or commit)
+- Description of some relevant commits, stories or tasks
 - Another description
 - ...
 
