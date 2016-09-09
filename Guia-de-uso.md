@@ -1,4 +1,4 @@
-## Como usar o SambaPlayer?
+### Como usar o SambaPlayer?
 #### 1. Importe o módulo `SambaPlayer` em um view-controller
 ###### Objective-C
 ```objective-c
