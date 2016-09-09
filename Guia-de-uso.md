@@ -98,7 +98,6 @@ media.adUrl = @"url_da_publicidade";
 ```swift
 media.adUrl = "url_da_publicidade"
 ```
-Para habilitar a versão "Ao Vivo", "Áudio" ou ambas, basta configurar as propriedades `isLive` e `isAudio` de `SambaMedia`.
 ### Exemplo de uso (Samba Videos API)
 ###### Objective-C
 ```objective-c
@@ -198,3 +197,4 @@ override func viewDidAppear(animated: Bool) {
 	sambaPlayer.play()
 }
 ```
+Para habilitar a versão "Ao Vivo", "Áudio" ou ambas, basta configurar as propriedades `isLive` e `isAudio` de `SambaMedia`.
