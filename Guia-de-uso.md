@@ -1,6 +1,5 @@
-# Como usar o SambaPlayer?
-
-### 1) Importe o módulo `SambaPlayer` em um view-controller:
+## Como usar o SambaPlayer?
+#### 1. Importe o módulo `SambaPlayer` em um view-controller
 ###### Objective-C
 ```objective-c
 @import SambaPlayer;
@@ -9,15 +8,57 @@
 ```swift
 import SambaPlayer
 ```
-### 2) Instancie o `SambaPlayer`:
-Informe o _view-controller_ onde o player deverá ser incluído (a _view_ do _view-controller_ será usada)
-###### Objective-C
+#### 2. Implemente o `SambaPlayerDelegate`
 ```objective-c
-SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
+@interface ViewController : UIViewController<SambaPlayerDelegate>
+...
+- (void)onLoad {}
+- (void)onProgress {}
+- (void)onDestroy {}
+- (void)onFinish {}
+- (void)onResume {}
+- (void)onPause {}
+- (void)onStart {}
+@end
 ```
 ###### Swift
 ```swift
-let sambaPlayer = SambaPlayer(parentViewController:self)
+class ViewController: UIViewController, SambaPlayerDelegate {
+...
+	func onLoad() {}
+	func onStart() {}
+	func onResume() {}
+	func onPause() {}
+	func onProgress() {}
+	func onFinish() {}
+	func onDestroy() {}
+}
+```
+#### 3. Efetue a requisição da mídia, aguarde a resposta da API e instancie o player
+Certifique-se que o instanciamento ocorrerá após a chamada de `viewDidAppear`.
+###### Objective-C
+```objective-c
+SambaApi *sambaApi = [[SambaApi alloc] init];
+SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
+																	mediaId:@"..."];
+[sambaApi requestMedia:request
+			  callback:^(SambaMedia *media) {
+	SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
+	sambaPlayer.media = media;
+	sambaPlayer.delegate = self;
+	[sambaPlayer play];
+}];
+```
+###### Swift
+```swift
+SambaApi().requestMedia(SambaMediaRequest(projectHash: "...", mediaId: "...")) { (media: SambaMedia?) in
+	guard let media = media else { return }
+
+	let sambaPlayer = SambaPlayer(parentViewController:self)
+	sambaPlayer.delegate = self
+	sambaPlayer.media = media
+	sambaPlayer.play()
+}
 ```
 (Opcional) Caso deseje, é possível especificar qual _view_ será usada:
 ###### Objective-C
@@ -44,37 +85,7 @@ let sambaPlayer = SambaPlayer()
 self.addChildViewController(sambaPlayer)
 sambaPlayer.didMoveToParentViewController(self)
 ```
-### 3) Instancie o `SambaMedia` para configurar e informe-o ao player:
-###### Objective-C
-```objective-c
-SambaMedia *media = [[SambaMedia alloc] init:@"url_da_mídia"];
-
-// opcionais
-media.title = "Título da mídia";
-media.theme = 0xFF996633;
-
-sambaPlayer.media = media;
-```
-###### Swift
-```swift
-let media = SambaMedia("url_da_mídia")
-
-// opcionais
-media.title = "Título da mídia"
-media.theme = 0xFF996633
-
-sambaPlayer.media = media
-```
-### 4) Reproduza o vídeo:
-###### Objective-C
-```objective-c
-[sambaPlayer play];
-```
-###### Swift
-```swift
-sambaPlayer.play()
-```
-### 5) (Opcional) Adicionando publicidade (`SambaMedia`):
+### Adicionando publicidade (`SambaMedia`):
 ###### Objective-C
 ```objective-c
 media.adUrl = @"url_da_publicidade";
@@ -83,25 +94,71 @@ media.adUrl = @"url_da_publicidade";
 ```swift
 media.adUrl = "url_da_publicidade"
 ```
-### 6) (Opcional) Habilitando a versão "Ao Vivo" (`SambaMedia`):
+Para habilitar a versão "Ao Vivo", "Áudio" ou ambas, basta configurar as propriedades `isLive` e `isAudio` de `SambaMedia`.
+### Exemplo de uso (Samba Videos API)
 ###### Objective-C
 ```objective-c
-media.isLive = YES;
+@import SambaPlayer;
+
+@interface ViewController : UIViewController<SambaPlayerDelegate>
+@end
+...
+
+@implementation ViewController
+
+- (void)viewDidAppear:(BOOL)animated {
+	[super viewDidAppear:animated];
+
+	SambaApi *sambaApi = [[SambaApi alloc] init];
+	SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
+																		mediaId:@"..."];
+	[sambaApi requestMedia:request
+				  callback:^(SambaMedia *media) {
+		SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
+		sambaPlayer.media = media;
+		sambaPlayer.delegate = self;
+		[sambaPlayer play];
+	}];
+}
+
+- (void)onLoad {}
+- (void)onProgress {}
+- (void)onDestroy {}
+- (void)onFinish {}
+- (void)onResume {}
+- (void)onPause {}
+- (void)onStart {}
+@end
 ```
 ###### Swift
 ```swift
-media.isLive = true
+import SambaPlayer
+
+class ViewController: UIViewController, SambaPlayerDelegate {
+
+	override func viewDidAppear(animated: Bool) {
+		super.viewDidAppear(animated)
+
+		SambaApi().requestMedia(SambaMediaRequest(projectHash: "...", mediaId: "...")) { (media: SambaMedia?) in
+			guard let media = media else { return }
+
+			let sambaPlayer = SambaPlayer(parentViewController:self)
+			sambaPlayer.delegate = self
+			sambaPlayer.media = media
+			sambaPlayer.play()
+		}
+	}
+
+	func onLoad() {}
+	func onStart() {}
+	func onResume() {}
+	func onPause() {}
+	func onProgress() {}
+	func onFinish() {}
+	func onDestroy() {}
+}
 ```
-### 7) (Opcional) Versão para áudio (`SambaMedia`):
-###### Objective-C
-```objective-c
-media.isAudio = YES;
-```
-###### Swift
-```swift
-media.isAudio = true
-```
-### Exemplo de uso (resumo)
+### Exemplo de uso (básico)
 ###### Objective-C
 ```objective-c
 // em um view-controller...
