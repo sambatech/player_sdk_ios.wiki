@@ -5,15 +5,21 @@
 
 `lipo -extract "armv7" Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer -o SambaPlayer_armv7`
 
-### Concatenar as arquiteturas desejadas substituindo o binário final
+### Concatenar as arquiteturas desejadas gerando o binário final
 
-`lipo -create SambaPlayer_arm64 SambaPlayer_armv7 -o Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer`
+`lipo -create SambaPlayer_arm64 SambaPlayer_armv7 -o SambaPlayer`
 
-### Verificar se as arquiteturas foram criadas corretamente
+### Verificar se as arquiteturas desejadas foram incluídas corretamente
 
-`lipo -info SambaPlayerNew`
+`lipo -info SambaPlayer`
 
-*Exemplo de saída: `Architectures in the fat file: SambaPlayerNew are: armv7 arm64`*
+Exemplo de saída: `Architectures in the fat file: SambaPlayerNew are: armv7 arm64`
+
+### Substituir o binário original pelo final
+
+`mv SambaPlayer Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer`
+
+Se necessário, faça uma cópia do binário original: `cp Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer_old`
 
 ### Em seguida, apagar os arquivos correspondentes às arquiteturas indesejadas 
 
