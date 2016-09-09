@@ -21,8 +21,8 @@ Exemplo de saída: `Architectures in the fat file: SambaPlayerNew are: armv7 arm
 
 Se necessário, faça uma cópia do binário original: `cp Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer_old`
 
-### Em seguida, apagar os arquivos correspondentes às arquiteturas indesejadas 
+### Em seguida, remover os arquivos correspondentes às arquiteturas removidas no seguinte diretório
 
-`Carthage/Build/iOS/SambaPlayer.framework/Modules`
+`Carthage/Build/iOS/SambaPlayer.framework/Modules/SambaPlayer.swiftmodule/`
 
 http://ikennd.ac/blog/2015/02/stripping-unwanted-architectures-from-dynamic-libraries-in-xcode/
