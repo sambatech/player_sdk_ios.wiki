@@ -11,6 +11,10 @@ import SambaPlayer
 #### 2. Implemente o `SambaPlayerDelegate`
 ```objective-c
 @interface ViewController : UIViewController<SambaPlayerDelegate>
+
+...
+
+@implementation ViewController
 ...
 - (void)onLoad {}
 - (void)onProgress {}
@@ -102,6 +106,7 @@ Para habilitar a versão "Ao Vivo", "Áudio" ou ambas, basta configurar as propr
 
 @interface ViewController : UIViewController<SambaPlayerDelegate>
 @end
+
 ...
 
 @implementation ViewController
