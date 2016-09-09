@@ -1,5 +1,5 @@
 # Deploy
-### Extrair as arquiteturas desejadas (ou configuradas no projeto) do binário
+### Extrair as arquiteturas desejadas (configuradas no projeto) do binário
 
 `lipo -extract "arm64" Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer -o SambaPlayer_arm64`
 
