@@ -1,4 +1,5 @@
 ## DRM
+Configuração para mídias com segurança por DRM.
 ###### Swift
 ```swift
 SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMedia?) in
@@ -6,7 +7,9 @@ SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMedia?) in
 	
 	// DRM media
 	if let drm = media.drmRequest {
+		// send session ID
 		drm.licenseUrlParams["SessionId"] = ...
+		// send unique identifier of session
 		drm.licenseUrlParams["Ticket"] = ...
 		// load player with media
 	}
@@ -28,7 +31,9 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..
 
 	// DRM media
 	if (drm != nil) {
+		// send session ID
 		[drm addLicenseParamWithKey:@"SessionId" value:@"..."];
+		// send unique identifier of session
 		[drm addLicenseParamWithKey:@"Ticket" value:@"..."];
 		// load player with media
 	}
