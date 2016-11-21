@@ -20,7 +20,7 @@ SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMedia?) in
 
 ...
 ```
-## Jailbreak
+## Jailbreak Check
 Permite bloquear a reprodução de uma mídia em dispositivos com _jailbreak/rooted_.
 ###### Swift
 ```swift
