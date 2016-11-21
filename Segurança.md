@@ -1,8 +1,10 @@
 ## DRM
 Configuração para mídias com segurança por DRM.
+
+Obs: Atenção ao tipo da entidade de mídia retornada, `SambaMediaConfig` que permite acesso a configurações detalhadas da mídia e não `SambaMedia`.
 ###### Swift
 ```swift
-SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMedia?) in
+SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMediaConfig?) in
 	guard let media = media else { return }
 	
 	// DRM media
@@ -25,7 +27,7 @@ SambaApi *sambaApi = [[SambaApi alloc] init];
 SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
                                                                     mediaId:@"..."];
 [sambaApi requestMedia:request
-              callback:^(SambaMedia *media) {
+              callback:^(SambaMediaConfig *media) {
 
 	DrmRequest* drm = media.drmRequest;
 
