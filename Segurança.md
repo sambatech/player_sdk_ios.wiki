@@ -8,6 +8,7 @@ SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMedia?) in
 	if let drm = media.drmRequest {
 		drm.licenseUrlParams["SessionId"] = ...
 		drm.licenseUrlParams["Ticket"] = ...
+		// load player with media
 	}
 	// regular media
 	else {
@@ -23,10 +24,13 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..
 [sambaApi requestMedia:request
               callback:^(SambaMedia *media) {
 
+	DrmRequest* drm = media.drmRequest;
+
 	// DRM media
-	if (media.drmRequest != nil) {
-		[media.drmRequest setObject:... forKey:@"SessionId"];
-		[media.drmRequest setObject:... forKey:@"Ticket"];
+	if (drm != nil) {
+		[drm addLicenseParamWithKey:@"SessionId" value:@"..."];
+		[drm addLicenseParamWithKey:@"Ticket" value:@"..."];
+		// load player with media
 	}
 	// regular media
 	else {
