@@ -1,7 +1,7 @@
+_Obs: Para configurações mais detalhadas de uma mídia, é necessário utilizar a entidade `SambaMediaConfig` e não `SambaMedia` que possui apenas configurações básicas._
+
 ## DRM
 Configuração para mídias com segurança por DRM.
-
-_Obs: Atenção ao tipo da entidade retornada, `SambaMediaConfig` que permite configurações detalhadas da mídia e não `SambaMedia` para funcionalidades básicas._
 ###### Swift
 ```swift
 SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMediaConfig?) in
@@ -50,9 +50,11 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..
 Permite bloquear a reprodução de uma mídia em dispositivos com _jailbreak/rooted_.
 ###### Swift
 ```swift
+var media: SambaMediaConfig = ...
 media.blockIfRooted = true
 ```
 ###### Objective-C
 ```objective-c
+SambaMediaConfig* media = ...;
 media.blockIfRooted = YES;
 ```
