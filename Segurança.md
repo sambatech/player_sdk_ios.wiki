@@ -1,5 +1,4 @@
 ## DRM
-### Contrato iOS
 ###### Swift
 ```swift
 // e.g. http://sambatech.stage.ott.irdeto.com/services/CreateSession?CrmId=sambatech&UserId=smbUserTest
@@ -49,8 +48,7 @@ NSMutableURLRequest* req = [[NSMutableURLRequest alloc] initWithURL:url];
 ...
 ```
 ## Jailbreak
-Permite bloquear a reprodução da mídia em dispositivos com _jailbreak/rooted_.
-### iOS
+Permite bloquear a reprodução de uma mídia em dispositivos com _jailbreak/rooted_.
 ###### Swift
 ```swift
 media.blockIfRooted = true
