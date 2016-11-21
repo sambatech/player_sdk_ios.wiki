@@ -10,9 +10,9 @@ SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMediaConfig?) in
 	// DRM media
 	if let drm = media.drmRequest {
 		// send session ID
-		drm.licenseUrlParams["SessionId"] = ...
+		drm.addLicenseParam(key: "SessionId", value: "...")
 		// send unique identifier of session
-		drm.licenseUrlParams["Ticket"] = ...
+		drm.addLicenseParam(key: "Ticket", value: "...")
 		// load player with media
 	}
 	// regular media
