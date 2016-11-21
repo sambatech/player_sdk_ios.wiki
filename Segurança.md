@@ -1,7 +1,7 @@
 ## DRM
 Configuração para mídias com segurança por DRM.
 
-_Obs: Atenção ao tipo da entidade retornada, `SambaMediaConfig` que permite acesso a configurações detalhadas da mídia e não `SambaMedia` que disponibiliza somente as básicas._
+_Obs: Atenção ao tipo da entidade retornada, `SambaMediaConfig` que permite acesso a configurações detalhadas da mídia e não `SambaMedia` para somente funcionalidades básicas._
 ###### Swift
 ```swift
 SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMediaConfig?) in
