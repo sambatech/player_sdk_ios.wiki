@@ -1,9 +1,16 @@
-###Sistema Operacional
+### Requisitos (v0.2+)
 
-O SDK é suportado a partir da versão **iOS 8** do Sistema Operacional (OS) dos dispositivos móveis.
+- iOS 9+
+- Xcode 8+
+- Swift 3.0 / Objective-C
+
+### Requisitos (v0.1+)
+- iOS 8+
+- Xcode 7.3+
+- Swift 2.3 / Objective-C
 
 --
-###Recursos disponíveis por versão
+### Recursos disponíveis por versão
 
 Os recursos oferecidos pela SDK são listados abaixo. Alguns deles não são aplicados a versões anteriores, por favor verifique a versão do seu SDK e confira abaixo.
 
