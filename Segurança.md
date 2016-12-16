@@ -5,7 +5,7 @@ Configuração para mídias com segurança por DRM.
 ###### Swift
 ```swift
 SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMedia?) in
-	guard let media = media else { return }
+	guard let media as? SambaMediaConfig = media else { return }
 	
 	// DRM media
 	if let drm = media.drmRequest {
