@@ -4,7 +4,7 @@ _Obs: Para configurações mais detalhadas de uma mídia, é necessário utiliza
 Configuração para mídias com segurança por DRM.
 ###### Swift
 ```swift
-SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMediaConfig?) in
+SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMedia?) in
 	guard let media = media else { return }
 	
 	// DRM media
@@ -27,7 +27,7 @@ SambaApi *sambaApi = [[SambaApi alloc] init];
 SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
                                                                     mediaId:@"..."];
 [sambaApi requestMedia:request
-              callback:^(SambaMediaConfig *media) {
+              callback:^(SambaMedia *media) {
 	if (media == nil) return;
 
 	DrmRequest* drm = media.drmRequest;
