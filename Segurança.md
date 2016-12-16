@@ -28,9 +28,10 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..
                                                                     mediaId:@"..."];
 [sambaApi requestMedia:request
               callback:^(SambaMedia *media) {
-	if (media == nil) return;
+        SambaMediaConfig* mediaConfig = (SambaMediaConfig*)media;
+	if (mediaConfig == nil) return;
 
-	DrmRequest* drm = media.drmRequest;
+	DrmRequest* drm = mediaConfig.drmRequest;
 
 	// DRM media
 	if (drm != nil) {
