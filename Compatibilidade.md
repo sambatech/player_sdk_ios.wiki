@@ -51,3 +51,6 @@ Os recursos oferecidos pela SDK são listados abaixo. Alguns deles não são apl
 - iPad Air
 - iPhone 4S
 
+***Ponto de observação:***
+O DRM não roda nos simuladores iOS segundo a própria [Apple](https://forums.developer.apple.com/thread/39157)
+
