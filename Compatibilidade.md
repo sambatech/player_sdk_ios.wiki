@@ -47,3 +47,6 @@ Os recursos oferecidos pela SDK são listados abaixo. Alguns deles não são apl
 - iPad Mini
 - iPad Air
 - iPhone 4S
+
+**IMPORTANTE**
+- DRM não é suportado em simuladores.
