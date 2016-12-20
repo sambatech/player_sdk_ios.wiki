@@ -9,6 +9,9 @@
 - Xcode 7.3+
 - Swift 2.3 / Objective-C
 
+**IMPORTANTE**
+- DRM não é suportado em simuladores.
+
 --
 ### Recursos disponíveis por versão
 
@@ -48,5 +51,3 @@ Os recursos oferecidos pela SDK são listados abaixo. Alguns deles não são apl
 - iPad Air
 - iPhone 4S
 
-**IMPORTANTE**
-- DRM não é suportado em simuladores.
