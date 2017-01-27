@@ -208,13 +208,25 @@ import SambaPlayer
 ...
 override func viewDidLoad() {
 	let sambaPlayer = SambaPlayer(parentViewController:self)
-	let media = SambaMedia("url_da_mídia")
 
-	// opcionais
 	media.captionsConfig = SambaMediaCaptionsConfig(color: 0xFFCC00, size: 24, language: "pt-br")
 	
 	sambaPlayer.media = media
 	sambaPlayer.play()
 }
 ```
+###### Objective-C
+```objective-c
+// em um view-controller...
+@import SambaPlayer;
+...
+- (void)viewDidLoad {
+	SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
+	media.captionsConfig = [[SambaMediaCaptionsConfig alloc] initWithColor:0xFFCC00 
+									  size:24 
+								      language:"pt-br"];        
 
+	sambaPlayer.media = media;
+	[sambaPlayer play];
+}
+```
