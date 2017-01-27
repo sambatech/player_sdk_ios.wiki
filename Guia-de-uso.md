@@ -198,3 +198,25 @@ override func viewDidAppear(animated: Bool) {
 }
 ```
 Para habilitar a versão "Ao Vivo", "Áudio" ou ambas, basta configurar as propriedades `isLive` e `isAudio` de `SambaMedia`.
+
+### Exemplo de configuração de Legendas
+Por default nosso SDK recupera as legendas da API e exibe um menu para escolha do usuário. É possível carregá-las no começo do vídeo e mudar suas configurações através do objeto SambaMediaCaptionsConfig:
+###### Swift
+```swift
+// em um view-controller...
+import SambaPlayer
+...
+override func viewDidAppear(animated: Bool) {
+	let sambaPlayer = SambaPlayer(parentViewController:self)
+	let media = SambaMedia("url_da_mídia")
+
+	// opcionais
+        let captionsConfig = SambaMediaCaptionsConfig(color: cor_desejada, size: 48 )
+	media.title = "Título da mídia"
+	media.theme = 0xFF996633
+
+	sambaPlayer.media = media
+	sambaPlayer.play()
+}
+```
+
