@@ -26,3 +26,10 @@ Se necessário, faça uma cópia do binário original: `cp Carthage/Build/iOS/Sa
 `Carthage/Build/iOS/SambaPlayer.framework/Modules/SambaPlayer.swiftmodule/`
 
 http://ikennd.ac/blog/2015/02/stripping-unwanted-architectures-from-dynamic-libraries-in-xcode/
+
+# Gerar docs
+`jazzy --output "path"`
+
+Deletar todos arquivos e pastas **visíveis** da raíz do branch `gh-pages` e direcionar a saída (path) do `jazzy` para esse local.
+
+https://github.com/realm/jazzy
