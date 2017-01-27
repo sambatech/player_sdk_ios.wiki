@@ -1,9 +1,9 @@
 # Release Notes
 
 ## Goal description
-
 All changes can be found in this [milestone](https://github.com/sambatech/player_sdk_ios/link-to-milestone).
 
+## Notes
 ### Added
 - Description of some relevant commits, stories or tasks
 - Another description
