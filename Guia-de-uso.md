@@ -224,7 +224,7 @@ override func viewDidLoad() {
 	SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
 	media.captionsConfig = [[SambaMediaCaptionsConfig alloc] initWithColor:0xFFCC00 
 									  size:24 
-								      language:"pt-br"];        
+								      language:@"pt-br"];        
 
 	sambaPlayer.media = media;
 	[sambaPlayer play];
