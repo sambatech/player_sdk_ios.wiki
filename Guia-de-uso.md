@@ -211,7 +211,7 @@ override func viewDidAppear(animated: Bool) {
 	let media = SambaMedia("url_da_mídia")
 
 	// opcionais
-        let captionsConfig = SambaMediaCaptionsConfig(color: cor_desejada, size: 48, language: "port" )
+        let captionsConfig = SambaMediaCaptionsConfig(color: cor_desejada, size: 48, language: "pt-br" )
 	media.title = "Título da mídia"
 	media.theme = 0xFF996633
 
