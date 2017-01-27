@@ -211,8 +211,7 @@ override func viewDidLoad() {
 	let media = SambaMedia("url_da_mídia")
 
 	// opcionais
-        let captionsConfig = SambaMediaCaptionsConfig(color: 0xFFCC00, size: 24, language: "pt-br" )
-	media.captionsConfig = captionsConfig
+	media.captionsConfig = SambaMediaCaptionsConfig(color: 0xFFCC00, size: 24, language: "pt-br")
 	
 	sambaPlayer.media = media
 	sambaPlayer.play()
