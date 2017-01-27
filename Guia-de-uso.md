@@ -39,7 +39,7 @@ class ViewController: UIViewController, SambaPlayerDelegate {
 }
 ```
 #### 3. Efetue a requisição da mídia, aguarde a resposta da API e instancie o player
-Certifique-se que o instanciamento ocorrerá após a chamada de `viewDidAppear`.
+Certifique-se que a instanciação ocorrerá após a chamada de `viewDidLoad`.
 ###### Objective-C
 ```objective-c
 SambaApi *sambaApi = [[SambaApi alloc] init];
@@ -110,8 +110,8 @@ media.adUrl = "url_da_publicidade"
 
 @implementation ViewController
 
-- (void)viewDidAppear:(BOOL)animated {
-	[super viewDidAppear:animated];
+- (void)viewDidLoad {
+	[super viewDidLoad];
 
 	SambaApi *sambaApi = [[SambaApi alloc] init];
 	SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
@@ -140,8 +140,8 @@ import SambaPlayer
 
 class ViewController: UIViewController, SambaPlayerDelegate {
 
-	override func viewDidAppear(animated: Bool) {
-		super.viewDidAppear(animated)
+	override func viewDidLoad() {
+		super.viewDidLoad()
 
 		SambaApi().requestMedia(SambaMediaRequest(projectHash: "...", mediaId: "...")) { (media: SambaMedia?) in
 			guard let media = media else { return }
@@ -168,7 +168,7 @@ class ViewController: UIViewController, SambaPlayerDelegate {
 // em um view-controller...
 @import SambaPlayer;
 ...
-- (void)viewDidAppear:(BOOL)animated {
+- (void)viewDidLoad {
 	SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
 	SambaMedia *media = [[SambaMedia alloc] init:@"url_da_mídia"];
 
@@ -185,7 +185,7 @@ class ViewController: UIViewController, SambaPlayerDelegate {
 // em um view-controller...
 import SambaPlayer
 ...
-override func viewDidAppear(animated: Bool) {
+override func viewDidLoad() {
 	let sambaPlayer = SambaPlayer(parentViewController:self)
 	let media = SambaMedia("url_da_mídia")
 
@@ -199,8 +199,8 @@ override func viewDidAppear(animated: Bool) {
 ```
 Para habilitar a versão "Ao Vivo", "Áudio" ou ambas, basta configurar as propriedades `isLive` e `isAudio` de `SambaMedia`.
 
-### Exemplo de configuração de Legendas
-Por default nosso SDK recupera as legendas da API e exibe um menu para escolha do usuário. É possível carregá-las no começo do vídeo e mudar suas configurações através do objeto SambaMediaCaptionsConfig:
+### Legendas
+Por padrão o SambaPlayer SDK recupera as legendas da API e exibe um menu para escolha do usuário. Entretanto, é possível carregá-las no começo do vídeo e mudar suas configurações através do objeto `SambaMediaCaptionsConfig`:
 ###### Swift
 ```swift
 // em um view-controller...
@@ -222,9 +222,7 @@ override func viewDidLoad() {
 ...
 - (void)viewDidLoad {
 	SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
-	media.captionsConfig = [[SambaMediaCaptionsConfig alloc] initWithColor:0xFFCC00 
-									  size:24 
-								      language:@"pt-br"];        
+	media.captionsConfig = [[SambaMediaCaptionsConfig alloc] initWithColor:0xFFCC00 size:24 language:@"pt-br"];        
 
 	sambaPlayer.media = media;
 	[sambaPlayer play];
