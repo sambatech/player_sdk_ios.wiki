@@ -206,15 +206,14 @@ Por default nosso SDK recupera as legendas da API e exibe um menu para escolha d
 // em um view-controller...
 import SambaPlayer
 ...
-override func viewDidAppear(animated: Bool) {
+override func viewDidLoad() {
 	let sambaPlayer = SambaPlayer(parentViewController:self)
 	let media = SambaMedia("url_da_mídia")
 
 	// opcionais
-        let captionsConfig = SambaMediaCaptionsConfig(color: cor_desejada, size: 48, language: "pt-br" )
-	media.title = "Título da mídia"
-	media.theme = 0xFF996633
-
+        let captionsConfig = SambaMediaCaptionsConfig(color: 0xFFCC00, size: 24, language: "pt-br" )
+	media.captionsConfig = captionsConfig
+	
 	sambaPlayer.media = media
 	sambaPlayer.play()
 }
