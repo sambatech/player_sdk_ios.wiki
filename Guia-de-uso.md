@@ -89,15 +89,6 @@ let sambaPlayer = SambaPlayer()
 self.addChildViewController(sambaPlayer)
 sambaPlayer.didMoveToParentViewController(self)
 ```
-### Adicionando publicidade (`SambaMedia`):
-###### Objective-C
-```objective-c
-media.adUrl = @"url_da_publicidade";
-```
-###### Swift
-```swift
-media.adUrl = "url_da_publicidade"
-```
 ### Exemplo de uso (Samba Videos API)
 ###### Objective-C
 ```objective-c
@@ -199,6 +190,16 @@ override func viewDidLoad() {
 ```
 Para habilitar a versão "Ao Vivo", "Áudio" ou ambas, basta configurar as propriedades `isLive` e `isAudio` de `SambaMedia`.
 
+### Adicionando publicidade (`SambaMedia`):
+###### Objective-C
+```objective-c
+media.adUrl = @"url_da_publicidade";
+```
+###### Swift
+```swift
+media.adUrl = "url_da_publicidade"
+```
+
 ### Legendas
 Por padrão o SambaPlayer SDK recupera as legendas da API e exibe um menu para escolha do usuário. Entretanto, é possível carregá-las no começo do vídeo e mudar suas configurações através do objeto `SambaMediaCaptionsConfig`:
 ###### Swift
@@ -227,4 +228,19 @@ override func viewDidLoad() {
 	sambaPlayer.media = media;
 	[sambaPlayer play];
 }
+```
+
+### Fallback (Live)
+É possível registrar múltiplas URLs para realizar o controle de falha na reprodução de mídias ao vivo antes que o erro seja exibido ao usuário.
+###### Swift
+```swift
+let request = SambaMediaRequest(projectHash: "...",
+								  streamUrl: "url_live_principal",
+								 backupUrls: "url_live_fallback_1", "url_live_fallback_2")
+```
+###### Objective-C
+```objective-c
+SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@""
+																  streamUrl:@"url_live_principal"
+																 backupUrls:@[@"url_live_fallback_1", @"url_live_fallback_2"]];
 ```
