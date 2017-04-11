@@ -244,3 +244,9 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@""
 																  streamUrl:@"url_live_principal"
 																 backupUrls:@[@"url_live_fallback_1", @"url_live_fallback_2"]];
 ```
+
+### Permissão de mudar o protocolo ( Versão 0.4.1+ )
+```swift
+let request = SambaMediaRequest(projectHash: "...", mediaId: "...")
+request.apiProtocol = "http"
+```
