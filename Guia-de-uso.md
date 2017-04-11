@@ -248,5 +248,5 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@""
 ### Permissão de mudar o protocolo ( Versão 0.4.1+ )
 ```swift
 let request = SambaMediaRequest(projectHash: "...", mediaId: "...")
-request.apiProtocol = "http"
+request.apiProtocol = SambaProtocol.http
 ```
