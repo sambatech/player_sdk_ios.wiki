@@ -12,7 +12,7 @@
 **IMPORTANTE**
 - DRM não é suportado em simuladores.
 
---
+---
 ### Recursos disponíveis por versão
 
 Os recursos oferecidos pela SDK são listados abaixo. Alguns deles não são aplicados a versões anteriores, por favor verifique a versão do seu SDK e confira abaixo.
