@@ -41,8 +41,8 @@ Os recursos oferecidos pela SDK são listados abaixo. Alguns deles não são apl
 |Internacionalização|:x:
 |Live|:white_check_mark:|
 
---
-###Dispositivos Móveis Avaliados
+---
+### Dispositivos Móveis Avaliados
 
 **Celulares** e **tablets** avaliados pela equipe de desenvolvimento.
 
