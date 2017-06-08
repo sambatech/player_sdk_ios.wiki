@@ -21,4 +21,4 @@ Código|Descrição|Criticalidade
 
 #### Links externos
 
-Para demais erros, por favor consulte a [lista de erros oficial](https://developer.apple.com/reference/foundation/foundation_constants#//apple_ref/doc/constant_group/URL_Loading_System_Error_Codes) fornecida pela Apple e no [StackOverflow](http://stackoverflow.com/a/9415479/3688598) para outros erros não documentados pela Apple.
+Para demais erros, por favor consulte a [lista de erros oficial](https://developer.apple.com/documentation/foundation/1508628-url_loading_system_error_codes?preferredLanguage=occ) fornecida pela Apple e no [StackOverflow](http://stackoverflow.com/a/9415479/3688598) para outros erros não documentados pela Apple.
