@@ -8,9 +8,16 @@
 - Todas [configurações de **exibição**](https://developers.google.com/interactive-media-ads/docs/sdks/ios/reference/Classes/IMAAdsRenderingSettings) dos anúncios
 
 ### Exemplos
-Após a resposta de uma requisição de mídia ou de posse da instância de `SambaMedia`, é possível efetuar diversas configurações para restringir ou otimizar a entrega de anúncios:
+Após a resposta de uma requisição de mídia ou de posse da instância de `SambaMedia`, é possível efetuar diversas configurações para restringir ou otimizar a entrega de anúncios. Por exemplo:
+###### Swift
 ```swift
 media.adsSettings.mimeTypes = ["video/mp4", "application/x-mpegURL"]
 media.adsSettings.maxRedirects = 1
 media.adsSettings.playAdsAfterTime = 5
+```
+###### Objective-C
+```objective-c
+media.adsSettings.mimeTypes = @[@"video/mp4", @"application/x-mpegURL"];
+media.adsSettings.maxRedirects = 1;
+media.adsSettings.playAdsAfterTime = 5;
 ```
