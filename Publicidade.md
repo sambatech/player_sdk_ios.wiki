@@ -14,10 +14,12 @@ Após a resposta de uma requisição de mídia ou de posse da instância de `Sam
 media.adsSettings.mimeTypes = ["video/mp4", "application/x-mpegURL"]
 media.adsSettings.maxRedirects = 1
 media.adsSettings.playAdsAfterTime = 5
+media.adsSettings.vastLoadTimeout = 8
 ```
 ###### Objective-C
 ```objective-c
 media.adsSettings.mimeTypes = @[@"video/mp4", @"application/x-mpegURL"];
 media.adsSettings.maxRedirects = 1;
 media.adsSettings.playAdsAfterTime = 5;
+media.adsSettings.vastLoadTimeout = 8;
 ```
