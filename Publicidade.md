@@ -1,0 +1,16 @@
+### Dependências
+- IMA SDK: **3.6.0**
+
+### Configurações possíveis através dos dados da mídia
+- **Timeout** de carregamento do VAST
+- Número máximo de **redirects** de VAST
+- Habilitar/Desabilitar modo **debug**
+- Todas [configurações de **exibição**](https://developers.google.com/interactive-media-ads/docs/sdks/ios/reference/Classes/IMAAdsRenderingSettings) dos anúncios
+
+### Exemplos
+Após a resposta de uma requisição de mídia ou de posse da instância de `SambaMedia`, é possível efetuar diversas configurações para restringir ou otimizar a entrega de anúncios:
+```swift
+media.adsSettings.mimeTypes = ["video/mp4", "application/x-mpegURL"]
+media.adsSettings.maxRedirects = 1
+media.adsSettings.playAdsAfterTime = 5
+```
