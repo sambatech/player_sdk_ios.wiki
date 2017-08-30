@@ -250,3 +250,10 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@""
 let request = SambaMediaRequest(projectHash: "...", mediaId: "...")
 request.apiProtocol = SambaProtocol.http
 ```
+
+### Velocidade do playback
+O SDK para iOS possui o recurso de alterar a velocidade de reprodução (playback), porém somente por **código** no momento (sem controles visuais para o usuário):
+
+1. Navegue até a [Referência de Classes](http://dev.sambatech.com/documentation/iossdk/index.html)
+2. Procure pela **classe** `SambaPlayer`
+3. Basta alterar a **propriedade** `rate`
