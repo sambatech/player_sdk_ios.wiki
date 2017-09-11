@@ -231,7 +231,7 @@ override func viewDidLoad() {
 ```
 
 ### Live
-Para implementar uma transmissão ao vivo, basta especificar o ID do canal de live e informar o tipo de playback como live (terceiro parâmetro true) conforme exemplo abaixo:
+Para implementar uma transmissão ao vivo, basta informar o ID do canal de live conforme o exemplo abaixo:
 ###### Swift
 ```swift
 let request = SambaMediaRequest(projectHash: "...",
@@ -243,7 +243,7 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..
 							      liveChannelId:@"..."];
 ```
 
-Existe também a possibilidade de transmitir uma live externa (sem ID) e/ou adicionar URLs de fallback caso a primeira não esteja funcionando:
+Existe também a possibilidade de transmitir uma live externa (sem ID) e/ou ainda adicionar URLs de fallback caso alguma não esteja funcionando:
 ###### Swift
 ```swift
 let request = SambaMediaRequest(projectHash: "...",
