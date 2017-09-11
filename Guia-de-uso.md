@@ -44,7 +44,7 @@ Certifique-se que a instanciação ocorrerá após a chamada de `viewDidLoad`.
 ```objective-c
 SambaApi *sambaApi = [[SambaApi alloc] init];
 SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
-																	mediaId:@"..."];
+								    mediaId:@"..."];
 [sambaApi requestMedia:request
 	      callback:^(SambaMedia *media) {
 	SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
