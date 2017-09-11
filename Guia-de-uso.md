@@ -46,7 +46,7 @@ SambaApi *sambaApi = [[SambaApi alloc] init];
 SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
 																	mediaId:@"..."];
 [sambaApi requestMedia:request
-			  callback:^(SambaMedia *media) {
+	      callback:^(SambaMedia *media) {
 	SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
 	sambaPlayer.media = media;
 	sambaPlayer.delegate = self;
@@ -68,7 +68,7 @@ SambaApi().requestMedia(SambaMediaRequest(projectHash: "...", mediaId: "...")) {
 ###### Objective-C
 ```objective-c
 SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self
-															   andParentView:self.view];
+							       andParentView:self.view];
 ```
 ###### Swift
 ```swift
@@ -106,9 +106,9 @@ sambaPlayer.didMoveToParentViewController(self)
 
 	SambaApi *sambaApi = [[SambaApi alloc] init];
 	SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
-																		mediaId:@"..."];
+									    mediaId:@"..."];
 	[sambaApi requestMedia:request
-				  callback:^(SambaMedia *media) {
+		      callback:^(SambaMedia *media) {
 		SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
 		sambaPlayer.media = media;
 		sambaPlayer.delegate = self;
@@ -153,7 +153,7 @@ class ViewController: UIViewController, SambaPlayerDelegate {
 	func onDestroy() {}
 }
 ```
-### Exemplo de uso (básico)
+### Exemplo de uso (mídia externa)
 ###### Objective-C
 ```objective-c
 // em um view-controller...
@@ -230,19 +230,31 @@ override func viewDidLoad() {
 }
 ```
 
-### Fallback (Live)
-É possível registrar múltiplas URLs para realizar o controle de falha na reprodução de mídias ao vivo antes que o erro seja exibido ao usuário.
+### Live
+Para implementar uma transmissão ao vivo, basta especificar o ID do canal de live e informar o tipo de playback como live (terceiro parâmetro true) conforme exemplo abaixo:
 ###### Swift
 ```swift
 let request = SambaMediaRequest(projectHash: "...",
-								  streamUrl: "url_live_principal",
-								 backupUrls: "url_live_fallback_1", "url_live_fallback_2")
+			      liveChannelId: "url_live_principal")
 ```
 ###### Objective-C
 ```objective-c
 SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@""
-																  streamUrl:@"url_live_principal"
-																 backupUrls:@[@"url_live_fallback_1", @"url_live_fallback_2"]];
+							      liveChannelId:@"url_live_principal"];
+```
+
+Existe também a possibilidade de transmitir uma live externa (sem ID) e/ou adicionar URLs de fallback caso a primeira não esteja funcionando:
+###### Swift
+```swift
+let request = SambaMediaRequest(projectHash: "...",
+				  streamUrl: "url_live_principal",
+				 backupUrls: "url_live_fallback_1", "url_live_fallback_2")
+```
+###### Objective-C
+```objective-c
+SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@""
+								  streamUrl:@"url_live_principal"
+								 backupUrls:@[@"url_live_fallback_1", @"url_live_fallback_2"]];
 ```
 
 ### Permissão de mudar o protocolo ( Versão 0.4.1+ )
