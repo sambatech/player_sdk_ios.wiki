@@ -235,12 +235,12 @@ Para implementar uma transmissão ao vivo, basta especificar o ID do canal de li
 ###### Swift
 ```swift
 let request = SambaMediaRequest(projectHash: "...",
-			      liveChannelId: "url_live_principal")
+			      liveChannelId: "...")
 ```
 ###### Objective-C
 ```objective-c
-SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@""
-							      liveChannelId:@"url_live_principal"];
+SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
+							      liveChannelId:@"..."];
 ```
 
 Existe também a possibilidade de transmitir uma live externa (sem ID) e/ou adicionar URLs de fallback caso a primeira não esteja funcionando:
