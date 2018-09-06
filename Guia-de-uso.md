@@ -269,3 +269,39 @@ O SDK para iOS possui o recurso de alterar a velocidade de reprodução (playbac
 1. Navegue até a [Referência de Classes](http://dev.sambatech.com/documentation/iossdk/index.html)
 1. Procure pela **classe** `SambaPlayer`
 1. Basta alterar a **propriedade** `rate`
+
+### Thumb nos Áudios
+É possível colocar uma imagem de background ao reproduzir Áudios:
+###### Objective-C
+```objective-c
+SambaApi *sambaApi = [[SambaApi alloc] init];
+SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..."
+								    mediaId:@"..."];
+[sambaApi requestMedia:request
+	      callback:^(SambaMedia *media) {
+	SambaPlayer *sambaPlayer = [[SambaPlayer alloc] initWithParentViewController:self];
+
+        if (media.isAudio) {
+            media.thumbAudioURL = "http://..."
+        }
+	sambaPlayer.media = media;
+	sambaPlayer.delegate = self;
+	[sambaPlayer play];
+}];
+```
+###### Swift
+```swift
+SambaApi().requestMedia(SambaMediaRequest(projectHash: "...", mediaId: "...")) { (media: SambaMedia?) in
+	guard let media = media else { return }
+
+	let sambaPlayer = SambaPlayer(parentViewController:self)
+	sambaPlayer.delegate = self
+
+        if media.isAudio {
+            media.thumbAudioURL = "http://..."
+        }
+	sambaPlayer.media = media
+	sambaPlayer.play()
+}
+```
+
