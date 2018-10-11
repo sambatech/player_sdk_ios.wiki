@@ -42,6 +42,8 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..
 		// send unique identifier of session
 		[drm addLicenseParamWithKey:@"Ticket" value:@"..."];
 		// load player with media
+               
+                drm.token = "Token DRM..." // Set token when new Samba DRM
 	}
 	// regular media
 	else {
