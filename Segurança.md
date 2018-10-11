@@ -14,6 +14,8 @@ SambaApi().requestMedia(SambaMediaRequest(...)) { (media: SambaMedia?) in
 		// send unique identifier of session
 		drm.addLicenseParam(key: "Ticket", value: "...")
 		// load player with media
+                
+                drm.token = "Token DRM..." // Set token when new Samba DRM
 	}
 	// regular media
 	else {
