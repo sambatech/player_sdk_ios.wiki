@@ -38,3 +38,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
+#### 2. SambaCastButton
+
+O SambaCastButton é um UIButton que tem como finalidade permitir ao usuário se conectar a algum dispositivo Chromecast que esteja na rede wifi. Quando o usuário clica no mesmo é aberta uma tela que lista os disposivos disponíveis ou que estão conectados. Abaixo um exemplo de uma tela que contém o SambaCastButton em preto na barra de navegação e outra tela que é exibida ao se clicar no botão exibindo os dispositivos disponíveis na rede:
+
+![SambaCastButton](https://lh6.googleusercontent.com/H9aMFK5nQysBIZE-JD6l2HqUo_ncrbRN40SvHqSzxt8rn6IqSVoEmZxesvf0jmKChJWNP6W8ivk2DqOvTpBy=w1848-h852-rw)
+
+Tela de listagem de dispositivos:
+
+![Cast Devices Screen](https://lh3.googleusercontent.com/0NKcXv8tR_AYw0-8Vk3f5vPTGKpRkw84WUxIHQyp39aTUncLiGqK1U3fhJn3Y3AjkT4VpYQ_UAHa-vZvE1nr=w1848-h852-rw)
+
+##### 2.1 Adicionando um SambaCastButton
+
+Para utilizar o SambaCast
+
