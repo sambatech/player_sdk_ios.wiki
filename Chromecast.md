@@ -50,5 +50,23 @@ Tela de listagem de dispositivos:
 
 ##### 2.1 Adicionando um SambaCastButton
 
-Para utilizar o SambaCast
+Para utilizar o SambaCastButton basta instanciá-lo normalmente como um UIButton e adicionar ao layout da aplicação. Abaixo um exemplo de uso na barra de navegação de um UIViewController:
+
+ ###### Swift
+```swift
+
+override func viewDidLoad() {
+		super.viewDidLoad()
+	
+        ...	
+         
+        let castButton = SambaCastButton(frame: CGRect(x: CGFloat(0), y: CGFloat(0),
+                                                        width: CGFloat(24), height: CGFloat(24)))
+        castButton.tintColor = UIColor.black
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(customView: castButton)
+        
+       ...
+	}
+
+```
 
