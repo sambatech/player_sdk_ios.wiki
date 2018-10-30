@@ -7,7 +7,7 @@
 ##### 1.2 Acesso as informações do wifi
     Permitir que a aplicação acesse as informações do wifi habilitando a capability correspondente em Target->Capabilities. Segue um exemplo na imagem abaixo:
 
- ![Wifi Acess](https://lh3.googleusercontent.com/blM45irGH5FNVSZ94dL8xq3WEAvJMRliImpFs1_KPLCKQnPIAOUWKJ0CRGcwAkmJ005AhalKp4CxEtwoxAmD=w1848-h852-rw)
+ ![Wifi Access](https://drive.google.com/file/d/10b0RYIgGBKdXwkmp_AVZHN-V-rg8S6jw/view?usp=sharing)
 
 ##### 1.3 Iniciar SambaCast no AppDelegate
 
