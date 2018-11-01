@@ -104,7 +104,7 @@ Para habilitar o chromecast na instancia do SambaPlayer basta atribuir true ao b
       //Intanciar Player no método viewDidLoad do UIViewController
       let player = SambaPlayer(parentViewController: self, andParentView: playerContainer)
       player.isChromecastEnable = true //Habilita o Chromecast
-	  player.delegate = self
+      player.delegate = self
 		
       ...  
     }
