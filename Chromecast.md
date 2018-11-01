@@ -48,6 +48,10 @@ Tela de listagem de dispositivos:
 
 ![Screen Devices](https://i.imgur.com/jeQ9Pge.png)
 
+Quando o Chromecast estiver reproduzindo uma media, ao se clicar no SambaCastButton a tela abaixo é exibida, permitindo a desconexão com o dispositivo remoto e também a manipulação de alguns controles, como volume e play/pause: 
+
+![Controls](https://i.imgur.com/acsKYtT.png)
+
 ### 2.1 Adicionando um SambaCastButton
 
 Para utilizar o SambaCastButton basta instanciá-lo normalmente como um UIButton e adicionar ao layout da aplicação. Abaixo um exemplo de uso na barra de navegação de um UIViewController:
@@ -141,9 +145,13 @@ SambaApi().requestMedia(SambaMediaRequest(projectHash: "...", mediaId: "...")) {
 
 ```
 
+
 > Caso não seja atribuída nenhuma URL o background do player ficará na cor Preta durante a transmissão. 
 
+
 Abaixo um exemplo do player com uma imagem ao fundo:
+
+![Image Background](https://i.imgur.com/frC98uY.png)
 
 ## 4. SambaCastDelegate
 
