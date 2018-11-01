@@ -60,7 +60,7 @@ Para utilizar o SambaCastButton basta instanciá-lo normalmente como um UIButton
 ```swift
 
 override func viewDidLoad() {
-		super.viewDidLoad()
+	super.viewDidLoad()
 	
         ...	
          
@@ -97,7 +97,7 @@ Para habilitar o chromecast na instancia do SambaPlayer basta atribuir true ao b
 ```swift
 
     override func viewDidLoad() {
-        super.viewDidLoad()
+      super.viewDidLoad()
         
       ...
       
@@ -137,8 +137,8 @@ SambaApi().requestMedia(SambaMediaRequest(projectHash: "...", mediaId: "...")) {
 	guard let media = media else { return }
 ​
 	if media.isAudio {
-       media.externalThumbURL = "https://... url da imagem"
-    }
+           media.externalThumbURL = "https://... url da imagem"
+        }
 	sambaPlayer.media = media
 	sambaPlayer.play()
 }
