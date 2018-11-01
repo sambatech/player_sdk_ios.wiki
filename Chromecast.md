@@ -8,7 +8,7 @@
 ### 1.2 Acesso as informações do wifi
     Permitir que a aplicação acesse as informações do wifi habilitando a capability correspondente em Target->Capabilities. Segue um exemplo na imagem abaixo:
 
-
+![Acess wifi](https://i.imgur.com/PpopXsL.png)
 
 ### 1.3 Iniciar SambaCast no AppDelegate
 
@@ -42,11 +42,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 O SambaCastButton é um UIButton que tem como finalidade permitir ao usuário se conectar a algum dispositivo Chromecast que esteja na rede wifi. Quando o usuário clica no mesmo é aberta uma tela que lista os disposivos disponíveis ou que estão conectados. Abaixo um exemplo de uma tela que contém o SambaCastButton em preto na barra de navegação e outra tela que é exibida ao se clicar no botão exibindo os dispositivos disponíveis na rede:
 
-
+![Button](https://i.imgur.com/RH1g3Qr.png)
 
 Tela de listagem de dispositivos:
 
-
+![Screen Devices](https://i.imgur.com/jeQ9Pge.png)
 
 ### 2.1 Adicionando um SambaCastButton
 
