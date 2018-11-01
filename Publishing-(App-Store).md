@@ -26,19 +26,21 @@ O diretório pode ser facilmente aberto arrastando o arquivo mostrado no finder 
 
 Após o passo anterior de abrir o path do xcarquive no terminal, executar os três scripts anexados abaixo (lipoGoogleCast.sh, lipoGoogleMedia.sh e lipoSambaPlayer.sh) no mesmo com o nome do target na frente.
 
+[Scripts para download](https://drive.google.com/file/d/1-9USa2BaWdecqumeEjJnqxQTiivfP8a0/view?usp=sharing)
+
 > Para os scripts que limpam as arquiteturas dos binários xcarquive funcionarem corretamente o nome do Target do projeto não pode conter espaços em branco.
 
 Abaixo exemplos de execução dos scripts em xcarquives gerados do Target "testepublicacao":
 
-Script 1
+lipoGoogleCast.sh
 
 ![Pub 5](https://i.imgur.com/YyDlDnv.png)
 
-Script 2
+lipoGoogleMedia.sh
 
 ![Pub 6](https://i.imgur.com/GJ8dU12.png)
 
-Script 3
+lipoSambaPlayer.sh
 
 ![Pub 7](https://i.imgur.com/kfGX67m.png)
 
