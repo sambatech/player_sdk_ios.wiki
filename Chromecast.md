@@ -70,3 +70,136 @@ override func viewDidLoad() {
 
 ```
 
+##### 2.2 Verificando se Tela de dispositivos está sendo exibida
+
+Caso necessário, através do boleano "isCastDialogShowing" na instância de SambaCast é possível verificar se a tela de dispositivos disponíveis, ou media sendo reproduzida, está sendo exibida ou não:
+
+ ###### Swift
+```swift
+
+SambaCast.sharedInstance.isCastDialogShowing
+
+```
+
+### 3. Chromecast no SambaPlayer
+
+Os controles principais do Chromecast, como play/pause e seek,  assim como o envio de uma media para o dispositivo remoto, são realizados pelo próprio SambaPlayer, sendo assim obrigatória a habilitação da feature na instância do player em questão.
+
+#### 3.1  Habilitando o Chromecast no SambaPlayer
+
+Para habilitar o chromecast na instancia do SambaPlayer basta atribuir true ao boleano "isChromecastEnable":
+
+ ###### Swift
+```swift
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+      ...
+      
+      //Intanciar Player no método viewDidLoad do UIViewController
+      let player = SambaPlayer(parentViewController: self, andParentView: playerContainer)
+      player.isChromecastEnable = true //Habilita o Chromecast
+	  player.delegate = self
+		
+      ...  
+    }
+
+```
+
+#### 3.2 Verificando se o Chromecast está conectado
+
+Caso seja necessário verificar se o Chromecast está conectado basta verificar o retorno do método "isCasting()" na instância de SambaCast. Abaixo um exemplo, altamente recomendado, de uso dentro de um método que é invocado após a aplicação entrar em background:
+
+ ###### Swift
+```swift
+
+private dynamic func applicationDidEnterBackground() {
+    if !self.sambaPlayer.media.isAudio && !SambaCast.sharedInstance.isCasting() {
+      self.sambaPlayer.pause()
+    }
+}
+
+```
+
+#### 3.3 Imagem de background no SambaPlayer durante a transmissão
+
+É possível adicionar uma imagem pra ser exibida em background no SambaPlayer durante uma transmissão do Chromecast  atribuindo a URL da mesma ao campo "externalThumbURL" da media antes de atribuir a mesma ao player: 
+
+ ###### Swift
+```swift
+
+SambaApi().requestMedia(SambaMediaRequest(projectHash: "...", mediaId: "...")) { (media: SambaMedia?) in
+	guard let media = media else { return }
+​
+	if media.isAudio {
+       media.externalThumbURL = "https://... url da imagem"
+    }
+	sambaPlayer.media = media
+	sambaPlayer.play()
+}
+
+```
+
+> Caso não seja atribuída nenhuma URL o background do player ficará na cor Preta durante a transmissão. 
+
+Abaixo um exemplo do player com uma imagem ao fundo:
+
+### 4. SambaCastDelegate
+
+O SambaCastDelegate é um protocolo com métodos opcionais que permite escutar eventos disparados pelo Chromecast e utilizá-los para situações em que forem necessários:
+
+ ###### Swift
+```swift
+
+extension MyViewController: SambaCastDelegate {
+​
+    // Chamado após o Chromecast ser conectado com sucesso
+    func onCastConnected() {}
+    
+    // Chamado quando a aplicação é encerrada e aberta novamente e a conexão do Chromecast é resumida.
+    func onCastResumed() {}
+    
+    // Chamada após o Chromecast ser disconectado
+    func onCastDisconnected() {}
+    
+    // Chamado quando o Chromecast recebe o comando de play
+    func onCastPlay() {}
+    
+    // Chamado quando o Chromecast recebe o comando de pause
+    func onCastPause() {}
+    
+    // Reporta o progresso e duração da media que está em execução no Chromecast
+    func onCastProgress(position: CLong, duration: CLong) {}
+    
+    //Chamado ao final da execução da media no Chromecast
+    func onCastFinish() {}
+    
+}
+
+```
+
+#### 4.1 Inscrever SambaCastDelegate
+
+Para inscrever um SambaCastDelegate para ser notificado pelo Chromecast, basta invocar o método "subscribe(delegate: SambaCastDelegate)"  na instância compartilhada de SambaCast:
+
+ ###### Swift
+```swift
+
+SambaCast.sharedInstance.subscribe(delegate: mySambaCastDelegate)
+
+```
+
+#### 4.2 Desinscrever SambaCastDelegate
+
+Para desinscrever um SambaCastDelegate inscrito, basta invocar o método "unSubscribe(delegate: SambaCastDelegate)"  na instância compartilhada de SambaCast:
+
+ ###### Swift
+```swift
+
+SambaCast.sharedInstance.unSubscribe(delegate: mySambaCastDelegate)
+
+```
+
+> É altamente recomendado desinscrever um delegate toda vez em que o mesmo não for utilizado no presente contexto da aplicação. 
+
