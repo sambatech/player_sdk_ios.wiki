@@ -3,36 +3,36 @@
 
 ##### 1.1 GoogleCast.framework
     Adicionar a dependência "GoogleCast.framework" ao projeto como descrito no README.md deste repositório.
+[README](https://github.com/sambatech/player_sdk_ios/blob/master/README.md)
 
 ##### 1.2 Acesso as informações do wifi
     Permitir que a aplicação acesse as informações do wifi habilitando a capability correspondente em Target->Capabilities. Segue um exemplo na imagem abaixo:
 
-![Wifi Access](https://drive.google.com/file/d/10b0RYIgGBKdXwkmp_AVZHN-V-rg8S6jw)
+
 
 ##### 1.3 Iniciar SambaCast no AppDelegate
 
-A classe SambaCast, através da sua instância compartilhada, é responsável por gerenciar todas as funcionalidades do Chromecast na aplicação.
+A classe SambaCast, através da sua instância compartilhada, é responsável por gerenciar todas as funcionalidades do Chromecast na aplicação. Em todo Arquivo em que se for utilizar a mesma é necessário importar o módulo "SambaPlayer".
 
-Basta chamar o método "config()" dentro do método "didFinishLaunchingWithOptions" para permitir que a aplicação inicialize o SDK do Chromecast.
+Para inicializar as configurações necessárias na aplicação, basta chamar o método "config()" dentro do método "didFinishLaunchingWithOptions" para permitir que a aplicação inicialize corretamente o Chromecast.
 
 ###### Swift
 ```swift
 import UIKit
 import SambaPlayer
-
+​
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
-
+​
 	...
-
+​
 	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-		loadExternalIp()
-
+​
         SambaCast.sharedInstance.config()
-
+​
 		return true
 	}
-
+​
       ...
 	
 }
