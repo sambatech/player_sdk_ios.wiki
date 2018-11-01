@@ -28,12 +28,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ​
 	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
 ​
-        SambaCast.sharedInstance.config()
-​
-		return true
+             SambaCast.sharedInstance.config()
+​ 
+	     return true
 	}
 ​
-      ...
+        ...
 	
 }
 ```
@@ -69,8 +69,8 @@ override func viewDidLoad() {
         castButton.tintColor = UIColor.black
         self.navigationItem.rightBarButtonItem = UIBarButtonItem(customView: castButton)
         
-       ...
-	}
+        ...
+}
 
 ```
 
@@ -136,9 +136,9 @@ private dynamic func applicationDidEnterBackground() {
 SambaApi().requestMedia(SambaMediaRequest(projectHash: "...", mediaId: "...")) { (media: SambaMedia?) in
 	guard let media = media else { return }
 ​
-	if media.isAudio {
-           media.externalThumbURL = "https://... url da imagem"
-        }
+        // Thumb utilizado em background durante a transmissão o Chromecast ou reprodução de aúdios.
+        media.externalThumbURL = "https://... url da imagem"
+        
 	sambaPlayer.media = media
 	sambaPlayer.play()
 }
