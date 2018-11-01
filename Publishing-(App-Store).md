@@ -1,37 +1,45 @@
-# Premissas para publicar na App Store
+# Premissas para publicar na App Store ou Exportar binário.
 
 O SambaPlayer SDK utiliza o Carthage como gerenciador de dependências. Este produz um artefato que abrange as mais diversas arquiteturas, no intuito de suportar tanto simuladores quanto dispositivos reais.
 
 Entretanto, a App Store exige que os aplicativos suportem apenas dispositivos físicos, necessitando assim, a remoção da compatibilidade com as arquiteturas diversas no binário gerado.
 
-Para isto, basta seguir os passos abaixo.
+Para isto, basta seguir os passos abaixo:
 
-### 1) Extrair as arquiteturas exigidas pela App Store em binários separados
+## 1. Gerar xArquive do Target/Projeto
 
-`lipo -extract "arm64" Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer -o SambaPlayer`
+Gerar o xcarchive normalmente do Target/Projeto a ser publicado na App Store ou ser exportado e abrir o mesmo no finder:
 
-`lipo -extract "armv7" Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer -o SambaPlayer2`
+![Pub 1](https://i.imgur.com/lng429g.png)
 
-### 2) Gerar um novo binário a partir das arquiteturas extraídas
+## 2. Abrir o diretório do xcarchive no Terminal
 
-`lipo -create SambaPlayer SambaPlayer2 -o SambaPlayerNew`
+O diretório pode ser facilmente aberto arrastando o arquivo mostrado no finder diretamente para o terminal precedido de um comando "cd". As imagens abaixo exemplificam o processo:
 
-### 3) Verificar se o novo binário suporta somente as arquiteturas extraídas
+![Pub 2](https://i.imgur.com/7WjFFaF.png)
 
-`lipo -info SambaPlayerNew`
+![Pub 3](https://i.imgur.com/dCLOkpr.png)
 
-#### Exemplo de saída
+![Pub 4](https://i.imgur.com/GIaTF3V.png)
 
-`Architectures in the fat file: SambaPlayerNew are: armv7 arm64`
+## 3. Executar scripts no path do xcarquive
 
-### 4) Subistuir o binário original pelo novo
+Após o passo anterior de abrir o path do xcarquive no terminal, executar os três scripts anexados abaixo (lipoGoogleCast.sh, lipoGoogleMedia.sh e lipoSambaPlayer.sh) no mesmo com o nome do target na frente.
 
-Após esse processo, deve-se substituir o arquivo `<pasta-do-projeto>/Carthage/Build/iOS/SambaPlayer.framework/SambaPlayer` pelo `SambaPlayerNew` gerado (manter o nome original: `SambaPlayer`).
+> Para os scripts que limpam as arquiteturas dos binários xcarquive funcionarem corretamente o nome do Target do projeto não pode conter espaços em branco.
 
-### 5) Em seguida, remova as arquiteturas incompatíveis (e.g. `x86_64`, `i386`) no seguinte diretório
+Abaixo exemplos de execução dos scripts em xcarquives gerados do Target "testepublicacao":
 
-`Carthage/Build/iOS/SambaPlayer.framework/Modules`
+Script 1
 
-## Referências
+![Pub 5](https://i.imgur.com/YyDlDnv.png)
 
-http://ikennd.ac/blog/2015/02/stripping-unwanted-architectures-from-dynamic-libraries-in-xcode/
+Script 2
+
+![Pub 6](https://i.imgur.com/GJ8dU12.png)
+
+Script 3
+
+![Pub 7](https://i.imgur.com/kfGX67m.png)
+
+Após o processo acima o binário estará pronto para ser exportado ou publicado na App Store.
