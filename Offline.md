@@ -435,7 +435,7 @@ Para obter uma as media que está baixada basta chamar o método "getDownloadedM
 
 #### 3.3 Reproduzindo uma media offline
 
-Para reproduzir uma media é necessário primeiro verificar se mesma está baixada através do método "isDownloaded(mediaID)" de SambaDownloadManager, e caso sim, chamar a o método "prepareOfflineMedia()" em uma instancia de SambaApi passando uma SambaMedia offline como primeiro parâmetro e callbacks de sucesso e error. O código abaixo mostra como deve ser a reprodução de uma media offline:
+Para reproduzir uma media é necessário primeiro verificar se mesma está baixada através dos métodos "isDownloaded(mediaID)" ou "getDownloadedMedia(for:)" de SambaDownloadManager, e caso sim, chamar a o método "prepareOfflineMedia()" em uma instância de SambaApi passando uma SambaMedia offline como primeiro parâmetro e callbacks de sucesso e error. O código abaixo mostra como deve ser a reprodução de uma media offline:
 
 ```swift
 
@@ -454,7 +454,7 @@ Para reproduzir uma media é necessário primeiro verificar se mesma está baixa
                 mediaConfig.drmRequest?.token = mediaInfo.drmToken
             }
             
-            // Preparação de uma media para reprodução offline
+            // Preparação de uma media para reprodução offline em uma instância de SambaApi
             SambaApi().prepareOfflineMedia(media: mediaConfig, onComplete: { [weak self] (sambaMedia) in
                 
                 guard let strongSelf = self else {return}
