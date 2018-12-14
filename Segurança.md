@@ -51,6 +51,56 @@ SambaMediaRequest *request = [[SambaMediaRequest alloc] initWithProjectHash:@"..
 	}
 }];
 ```
+
+## DRM Offline
+
+Configuração de SambaDownloadRequest durante fluxo de realização de download de media com segurança por DRM.
+
+```swift
+
+let sambaDownloadRequest = SambaDownloadRequest(mediaId: "Samba Media Id...", projectHash: "Project Hash...")
+sambaDownloadRequest.drmToken = "DRM token..." 
+
+```
+
+Ver mais em: 
+[Criando uma SambaDownloadRequest](https://github.com/sambatech/player_sdk_ios/wiki/Offline#211-criando-uma-sambadownloadrequest)
+
+Configuração de uma media offline protegida por DRM durante fluxo de reprodução.
+
+```swift
+
+// Verificando se a media já foi baixada e obtendo a instancia da mesma
+        if let offlineMedia = SambaDownloadManager.sharedInstance.getDownloadedMedia(for: "Media Id...") {
+            
+            let mediaConfig = offlineMedia as! SambaMediaConfig
+             
+            // É sempre nescessário passar um token válido para medias protegidas por DRM, mesmo para as offlines
+            if mediaConfig.drmRequest != nil {
+                mediaConfig.drmRequest?.token = mediaInfo.drmToken
+            }
+            
+            // Preparação de uma media para reprodução offline em uma instância de SambaApi
+            SambaApi().prepareOfflineMedia(media: mediaConfig, onComplete: { [weak self] (sambaMedia) in
+                
+                guard let strongSelf = self else {return}
+                strongSelf.sambaPlayer?.destroy()
+                strongSelf.sambaPlayer?.media = sambaMedia!
+                strongSelf.sambaPlayer?.play()
+                
+            }) { [weak self] (error, response) in
+                guard let strongSelf = self else {return}
+                strongSelf.showErrorDialog("Erro ao carregar a media.")
+            }
+            
+        } 
+
+```
+
+Ver mais em: 
+[Reproduzindo uma media offline](https://github.com/sambatech/player_sdk_ios/wiki/Offline#33-reproduzindo-uma-media-offline)
+
+
 ## Verificação de Jailbreak
 Permite bloquear a reprodução de uma mídia em dispositivos com _jailbreak/rooted_.
 ###### Swift
