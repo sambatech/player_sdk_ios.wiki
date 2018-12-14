@@ -219,3 +219,45 @@ O atributo "sambaSubtitleForDownload" de SambaDownloadRequest pode ser utilizado
 Após invocar "performDownload(with:)" com uma SambaDownloadRequest válida o  Download será iniciado.
 
 Caso o download tenha uma legenda associada, a mesma serão baixada ao final do download da media.
+
+#### 2.2 Escutando status de downloads
+
+No SDK do Samba Player é possível obter status de downloads durante os seus progressos, para isso basta adicionar observers em "NotificationCenter.default" para notificações com nome igual a "SambaDownloadStateChanged". Abaixo um exemplo de adição de observer: 
+
+```swift
+
+ var media: MediaInfo? {
+        didSet {
+            mediaTitleLabel.text = media?.title
+            
+            // Adição de observer para SambaDownloadStateChanged
+            NotificationCenter.default.addObserver(self,
+                                           selector: #selector(handlerDownloadState(_:)),
+                                           name: .SambaDownloadStateChanged, object: nil)
+            
+            updateViews()
+           
+        }
+    }
+
+```
+
+o método/selector "handlerDownloadState()" é invocado toda vez que um status de download muda na aplicação para downloads que estão sendo executados.
+
+```swift
+
+@objc func handlerDownloadState(_ notification: Notification) {
+        guard let downloadState = DownloadState.from(notification: notification), downloadState.downloadData.mediaId == media?.mediaId else {
+            return
+        }
+        
+        updateViews()
+        
+        updateProgress(downloadState)
+        
+    }
+
+```
+
+
+O  método "handlerDownloadState()" recebe uma Notification que pode ser transformada em um DownloadState através de "DownloadState.from(notification:)"
