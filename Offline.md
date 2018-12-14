@@ -492,3 +492,8 @@ Para reproduzir uma media é necessário primeiro verificar se mesma está baixa
 
 
 > **Caso o tempo da licença DRM expire e o usuário não tenha acesso a internet, a media protegida ficará bloqueada, necessitando uma renovação online da licença.**
+
+### 4. Sample App
+
+O Sample App do SDK iOS do Samba Player possui um exemplo detalhado da utilização do Offline Playback. A maioria os recursos abordados acima podem ser vistos na OfflineViewController presente no projeto:
+[OfflineViewController](https://github.com/sambatech/player_sdk_android/blob/master/sample/src/main/java/com/sambatech/sample/activities/OfflineActivity.java)
