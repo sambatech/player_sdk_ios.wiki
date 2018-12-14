@@ -286,3 +286,75 @@ public struct DownloadState {
 }
 
 ```
+
+###### 2.2.1.1 A struct DownloadData
+
+A struct DownloadData é responsável por fornecer dados essenciais e complementares de downloads que estão em andamento. Abaixo a descrição dos atributos:
+
+```swift
+
+public struct DownloadData {
+    public var mediaId: String // ID da Samba Media ao qual o download está relacionado
+    public var mediaTitle: String // Título da Samba Media que está em download
+    public var totalDownloadSizeInMB: Double // Tamanho total do download in MB
+    public var sambaMedia: SambaMediaConfig? // Instância de SambaMedia ao qual o download está relacionado
+    public var sambaSubtitle: SambaSubtitle? // Instância de SambaSubtitle relacionado ao download. Se esse atributo dor diferente de null, o download em questão se trata de um download de legenda.
+}
+```
+
+
+#### 2.3 Gerenciando downloads
+
+Através de SambaDownloadManager é possível efetuar diversas operações relacionadas a downloads, como cancelar, cancelar todos, pausar, pausar todos, resumir, resumir todos, deletar, deletar todos, etc.
+
+##### 2.3.1 Cancelando todos os downloads em andamento ou em fila
+
+Para cancelar todos os downloads em andamento basta invocar o método "cancelAllDownloads()" em SambaDownloadManager:
+
+```swift
+
+SambaDownloadManager.sharedInstance.cancelAllDownloads()
+
+```
+
+##### 2.3.2 Cancelando um download em andamento ou em fila
+
+Para cancelar um download em andamento basta invocar o método "cancelDownload(for:)" em SambaDownloadManager passando o id da media:
+
+```swift
+
+ if (SambaDownloadManager.sharedInstance.isDownloading(mediaID)) {
+
+    SambaDownloadManager.sharedInstance.cancelDownload(for: mediaID)
+  
+ }
+
+```
+
+> **O método "isDownloading(mediaID)" pode ser utilizado para verificar se uma media está sendo baixada**
+
+##### 2.3.3 Deletando todos os downloads
+
+Para deletar todos os downloads basta invocar o método "deleteAllMedias()" em SambaDownloadManager:
+
+```swift
+
+SambaDownloadManager.sharedInstance.deleteAllMedias()
+
+```
+
+##### 2.3.4 Deletando um download
+
+Para deletar um download em andamento basta invocar o método "deleteMedia(for:)" em SambaDownloadManager passando o id da media:
+
+```java
+
+if (SambaDownloadManager.sharedInstance.isDownloaded(mediaID)) {
+
+   SambaDownloadManager.sharedInstance.deleteMedia(for: mediaID)
+    
+}
+
+```
+
+> **O método "isDownloaded(mediaID)" pode ser utilizado para verificar se uma media já foi baixada**
