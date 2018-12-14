@@ -180,3 +180,7 @@ public struct SambaTrack {
 }
 
 ```
+
+Através de SambaTrack é possível construir uma interface para o usuário selecionar qual resolução o mesmo deseja baixar mostrando o tamanho que a mesma ocupará na memória. Abaixo um exemplo de layout:
+
+![Resolutions Alert](https://i.imgur.com/4G1EKxq.png)
