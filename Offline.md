@@ -164,3 +164,19 @@ public class SambaDownloadRequest {
 }
 
 ```
+
+###### 2.1.3.1 SambaTrack
+
+A struct SambaTrack representa uma resolução ou uma faixa de áudio que está disponível para download. Abaixo a descrição dos atributos:
+
+```swift
+
+public struct SambaTrack {
+    public var title: String //Título padrão para a track. Ex: "1920p"
+    public var sizeInMb: Double  // Tamanho da track em MB
+    public var width: Int // tamanho da largura da resolução da track, quando video. Ex: 1920
+    public var height: Int // tamanho da altura da resolução da track, quando video. Ex: 1080
+    public var isProgressive: Bool // Informa se uma track é progressiva(Ex: mp3, mp4, etc.).
+}
+
+```
