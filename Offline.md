@@ -78,3 +78,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
  SambaDownloadManager.sharedInstance.config(maximumDurationTimeForLicensesOfProtectedContentInMinutes: 28800)
 
 ```
+
+### 2. Download de Medias
+
+#### 2.1 Realizando downloads de Medias
+
+Para efetuar downloads através de SambaDownloadManager é necessário antes solicitar as informações disponíveis da determinada media, como resoluções disponíveis para download e seus tamanhos em MB,  podendo, quando disponibilizadas essas informações, ser construída uma interface gráfica para o usuário selecionar o que deseja baixar. Após o usuário selecionar o que deseja o download pode ser realizado.
+
+
