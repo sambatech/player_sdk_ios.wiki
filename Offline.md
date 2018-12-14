@@ -433,4 +433,62 @@ Para obter uma as media que está baixada basta chamar o método "getDownloadedM
 
 > **O método "getDownloadedMedia(for:)" retorna nil caso a media não tenha sido baixada**
 
+#### 3.3 Reproduzindo uma media offline
 
+Para reproduzir uma media é necessário primeiro verificar se mesma está baixada através do método "isDownloaded(mediaID)" de SambaDownloadManager, e caso sim, chamar a o método "prepareOfflineMedia()" em uma instancia de SambaApi passando uma SambaMedia offline como primeiro parâmetro e callbacks de sucesso e error. O código abaixo mostra como deve ser a reprodução de uma media offline:
+
+```swift
+
+ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: false)
+        
+        let mediaInfo = mediaList[indexPath.row]
+        
+        // Verificando se a media já foi baixada e obtendo a instancia da mesma
+        if let offlineMedia = SambaDownloadManager.sharedInstance.getDownloadedMedia(for: mediaInfo.mediaId!) {
+            
+            let mediaConfig = offlineMedia as! SambaMediaConfig
+             
+            // É sempre nescessário passar um token válido para medias protegidas por DRM, mesmo para as offlines
+            if mediaConfig.drmRequest != nil {
+                mediaConfig.drmRequest?.token = mediaInfo.drmToken
+            }
+            
+            // Preparação de uma media para reprodução offline
+            SambaApi().prepareOfflineMedia(media: mediaConfig, onComplete: { [weak self] (sambaMedia) in
+                
+                guard let strongSelf = self else {return}
+                strongSelf.sambaPlayer?.destroy()
+                strongSelf.sambaPlayer?.media = sambaMedia!
+                strongSelf.sambaPlayer?.play()
+                
+            }) { [weak self] (error, response) in
+                guard let strongSelf = self else {return}
+                strongSelf.showErrorDialog("Erro ao carregar a media.")
+            }
+            
+        } else { // Execução normal de medias não baixadas
+            SambaApi().requestMedia(SambaMediaRequest(projectHash: mediaInfo.projectHash!, mediaId: mediaInfo.mediaId!), onComplete: { [weak self] (sambaMedia) in
+                
+                guard let strongSelf = self else {return}
+                
+                if let sambaConfig = sambaMedia as? SambaMediaConfig, let drmRequest = sambaConfig.drmRequest {
+                    drmRequest.token = mediaInfo.drmToken
+                }
+                
+                strongSelf.sambaPlayer?.destroy()
+                strongSelf.sambaPlayer?.media = sambaMedia!
+                strongSelf.sambaPlayer?.play()
+                
+            }) { [weak self] (error, response) in
+                guard let strongSelf = self else {return}
+                strongSelf.showErrorDialog("Erro ao carregar a media.")
+            }
+        }
+        
+    }
+
+```
+
+
+> **Caso o tempo da licença DRM expire e o usuário não tenha acesso a internet, a media protegida ficará bloqueada, necessitando uma renovação online da licença.**
