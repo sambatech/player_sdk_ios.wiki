@@ -358,3 +358,53 @@ if (SambaDownloadManager.sharedInstance.isDownloaded(mediaID)) {
 ```
 
 > **O método "isDownloaded(mediaID)" pode ser utilizado para verificar se uma media já foi baixada**
+
+##### 2.3.5 Pausando todos os downloads
+
+Para pausar todos os downloads basta invocar o método "pauseAllDownloads()"
+
+```swift
+
+SambaDownloadManager.sharedInstance.pauseAllDownloads()
+
+```
+
+##### 2.3.6 Resumir todos os downloads
+
+Para resumir todos os downloads basta invocar o método "resumeAllDownloads()"
+
+```swift
+
+SambaDownloadManager.sharedInstance.resumeAllDownloads()
+
+```
+
+##### 2.3.7 Pausar um download
+
+Para pausar um download basta invocar o método "pauseDownload(for:)" passando o id da media
+
+```swift
+
+ if (SambaDownloadManager.sharedInstance.isDownloading(mediaID)) {
+
+    SambaDownloadManager.sharedInstance.pauseDownload(for:mediaID)
+  
+ }
+
+```
+
+##### 2.3.8 Resumir um download
+
+Para resumir um download pausado basta invocar o método "resumeDownload(for:)" passando o id da media
+
+```swift
+
+ if (SambaDownloadManager.sharedInstance.isPaused(mediaID)) {
+
+    SambaDownloadManager.sharedInstance.resumeDownload(for:mediaID)
+  
+ }
+
+```
+
+> **O método "isPaused(mediaID)" pode ser utilizado para verificar se uma download de uma media está pausado**
