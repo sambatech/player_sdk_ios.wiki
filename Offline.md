@@ -216,3 +216,6 @@ Para iniciar um download basta invocar para o método "SambaDownloadManager.shar
 
 O atributo "sambaSubtitleForDownload" de SambaDownloadRequest pode ser utilizado para baixar uma legenda da media em questão caso exista.
 
+Após invocar "performDownload(with:)" com uma SambaDownloadRequest válida o  Download será iniciado.
+
+Caso o download tenha uma legenda associada, a mesma serão baixada ao final do download da media.
