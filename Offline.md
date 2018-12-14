@@ -264,7 +264,7 @@ O  método "handlerDownloadState()" recebe uma Notification que pode ser transfo
 
 ##### 2.2.1 Obtendo o estado de um download através de DownloadState
 
-DownloadState é uma struct responsável pro fornecer dados de downloads que estão em andamento e pode ser obtida através de Ao se obter uma instancia de DownloadState de DownloadState.from(notification:), como exemplificado acima. Abaixo da descrição dos atributos e da enumeração State que faz parte do contexto:
+DownloadState é uma struct responsável pro fornecer dados de downloads que estão em andamento e pode ser obtida através de DownloadState.from(notification:), como exemplificado acima. Abaixo da descrição dos atributos e da enumeração State que faz parte do contexto:
 
 ```swift
 
