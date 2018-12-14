@@ -408,3 +408,29 @@ Para resumir um download pausado basta invocar o método "resumeDownload(for:)" 
 ```
 
 > **O método "isPaused(mediaID)" pode ser utilizado para verificar se uma download de uma media está pausado**
+
+### 3. Medias Offline
+
+#### 3.1 Obtendo todas as medias que estão baixadas
+
+Para obter todas as medias que estão baixadas basta chamar o método "getAllDownloadedMedia() " em SambaDownloadManager:
+
+```swift
+
+   let medias = SambaDownloadManager.sharedInstance.getAllDownloadedMedia() ;
+
+```
+
+#### 3.2 Obtendo uma media que está baixada
+
+Para obter uma as media que está baixada basta chamar o método "getDownloadedMedia(for:)" em SambaDownloadManager passando o id da media como parametro:
+
+```swift
+
+   let media = SambaDownloadManager.sharedInstance.getDownloadedMedia(for: mediaID);
+
+```
+
+> **O método "getDownloadedMedia(for:)" retorna nil caso a media não tenha sido baixada**
+
+
