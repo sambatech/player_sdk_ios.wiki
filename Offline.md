@@ -261,3 +261,28 @@ o método/selector "handlerDownloadState()" é invocado toda vez que um status 
 
 
 O  método "handlerDownloadState()" recebe uma Notification que pode ser transformada em um DownloadState através de "DownloadState.from(notification:)"
+
+##### 2.2.1 Obtendo o estado de um download através de DownloadState
+
+DownloadState é uma struct responsável pro fornecer dados de downloads que estão em andamento e pode ser obtida através de Ao se obter uma instancia de DownloadState de DownloadState.from(notification:), como exemplificado acima. Abaixo da descrição dos atributos e da enumeração State que faz parte do contexto:
+
+```swift
+
+public struct DownloadState {
+    public var downloadPercentage: Float // Fornece a porcentagem atual do download, podendo ser de 0.0 a 100.0
+    public var downloadData: DownloadData // Objeto que fornece dados complementares sobre o download, incluindo o id da Samba Media ao qual está relacionado. (Descrição no tópico 2.2.1.1)
+    public var state: State // Fornece o estado atual do download em questão
+    
+    public enum State: String {
+        case WAITING // O download está aguardando para ser iniciado
+        case COMPLETED // O download foi completado
+        case CANCELED // O download foi cancelado
+        case IN_PROGRESS // O download está em progresso
+        case FAILED // O download falhou
+        case DELETED // O download foi deletado
+        case PAUSED // O download foi pausado
+        case RESUMED // O download foi resumido após pausado
+    } 
+}
+
+```
