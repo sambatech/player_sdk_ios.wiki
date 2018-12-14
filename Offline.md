@@ -369,7 +369,7 @@ SambaDownloadManager.sharedInstance.pauseAllDownloads()
 
 ```
 
-##### 2.3.6 Resumir todos os downloads
+##### 2.3.6 Resumindo todos os downloads
 
 Para resumir todos os downloads basta invocar o método "resumeAllDownloads()"
 
@@ -393,7 +393,7 @@ Para pausar um download basta invocar o método "pauseDownload(for:)" passando o
 
 ```
 
-##### 2.3.8 Resumir um download
+##### 2.3.8 Resumindo um download
 
 Para resumir um download pausado basta invocar o método "resumeDownload(for:)" passando o id da media
 
