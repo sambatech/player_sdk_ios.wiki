@@ -184,3 +184,35 @@ public struct SambaTrack {
 Através de SambaTrack é possível construir uma interface para o usuário selecionar qual resolução o mesmo deseja baixar mostrando o tamanho que a mesma ocupará na memória. Abaixo um exemplo de layout:
 
 ![Resolutions Alert](https://i.imgur.com/4G1EKxq.png)
+
+###### 2.1.3.2 SambaSubtitle
+
+A struct SambaSubtitle representa uma legenda que está disponível para download. Abaixo a descrição dos atributos:
+
+```swift
+public struct SambaSubtitle {
+    public var title: String // Título da legenda. Ex: Português
+}
+```
+
+##### 2.1.4 Iniciando o download
+
+Para iniciar um download basta invocar para o método "SambaDownloadManager.sharedInstance.performDownload(with: sambaDownloadrequest)" passando a SambaDownloadRequest preparada com o campo "sambaTrackForDownload" preenchido. Abaixo um exemplo quando um click de uma Dialog que exibe as resoluções existentes é invocado:
+
+```swift
+
+          strongSelf.buildResolutionsDialog(with: sambaDownloadrequest, onClick: { (sambaTrack) in
+                
+                sambaDownloadrequest.sambaTrackForDownload = sambaTrack
+                
+                if let subtitles = sambaDownloadrequest.sambaSubtitles, !subtitles.isEmpty {
+                     sambaDownloadrequest.sambaSubtitleForDownload = subtitles[0]
+                }
+                
+                SambaDownloadManager.sharedInstance.performDownload(with: sambaDownloadrequest)
+            })
+
+```
+
+O atributo "sambaSubtitleForDownload" de SambaDownloadRequest pode ser utilizado para baixar uma legenda da media em questão caso exista.
+
