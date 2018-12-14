@@ -46,7 +46,7 @@ github "sambatech/player_sdk_ios" ~> 2.0.0
 
 ```
 
-#### 1.2 Inicializar SambaDownloadManager na Classe Application do projeto
+#### 1.2 Inicializar SambaDownloadManager na Classe UIApplication do projeto
 
 No SDK do Samba Player, todos os fluxos e verificações relacionadas com downloads são realizadas através da instância única("**SambaDownloadManager.sharedInstance**") de SambaDownloadManager. Para que o SDK trabalhe de forma correta é necessário inicializar o gerenciador de downloads no método "**application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?)**" da classe UIApplicationDelegate da aplicação como no exemplo abaixo:
 
