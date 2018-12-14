@@ -496,4 +496,4 @@ Para reproduzir uma media é necessário primeiro verificar se mesma está baixa
 ### 4. Sample App
 
 O Sample App do SDK iOS do Samba Player possui um exemplo detalhado da utilização do Offline Playback. A maioria os recursos abordados acima podem ser vistos na OfflineViewController presente no projeto:
-[OfflineViewController](https://github.com/sambatech/player_sdk_android/blob/master/sample/src/main/java/com/sambatech/sample/activities/OfflineActivity.java)
+[OfflineViewController](https://github.com/sambatech/player_sdk_ios_sample_app/blob/master/SBPlayerSample/OfflineViewController.swift)
