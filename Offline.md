@@ -85,4 +85,82 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 Para efetuar downloads através de SambaDownloadManager é necessário antes solicitar as informações disponíveis da determinada media, como resoluções disponíveis para download e seus tamanhos em MB,  podendo, quando disponibilizadas essas informações, ser construída uma interface gráfica para o usuário selecionar o que deseja baixar. Após o usuário selecionar o que deseja o download pode ser realizado.
 
+##### 2.1.1 Criando uma SambaDownloadRequest
 
+SambaDownloadRequest é uma classe que contém todos os dados necessários para a efetuação de um download no SDK, sendo a mesmo preenchido durante o fluxo de solicitação de download por parte do usuário. O primeiro passo para se solicitar um download é criar uma instância de SambaDownloadRequest passando o Project Hash e ID de uma media:
+
+```swift
+  let sambaDownloadRequest = SambaDownloadRequest(mediaId: "Samba Media Id...", projectHash: "Project Hash...")
+```
+
+Caso se trate de uma solicitação de download de media protegida por DRM é necessário colocar o DRM token em SambaDownloadRequest:
+
+```swift
+ sambaDownloadRequest.drmToken = "DRM token..."          
+```
+
+##### 2.1.2 Preparando um download
+
+Após criar uma SambaDownloadRequest é necessário preparar o download, que é o processo onde se obtém os dados da média ao qual se quer baixar, como resoluções e seus tamanhos em MB, legendas(quando houver), etc. A solicitação das informações é feita através do método "SambaDownloadManager.sharedIntance.prepareDownload()" passando a "SambaDownloadRequest" criada no passo anterior como primeiro parâmetro, um callback de sucesso , e um callback de error:
+
+```swift
+
+ SambaDownloadManager.sharedInstance.prepareDownload(with: sambaDownloadRequest, successCallback: { [weak self](sambaDownloadRequest) in
+            guard let strongSelf = self else {return}
+            
+            strongSelf.enableProgress(false)
+            strongSelf.buildResolutionsDialog(with: request, onClick: { (sambaTrack) in
+                
+               ...
+            })
+            
+        }, errorCallback: { [weak self] (error, msg) in
+            guard let strongSelf = self else {return}
+            strongSelf.enableProgress(false)
+            strongSelf.showErrorDialog("Error ao preparar o Download.")
+        })
+
+```
+
+O "prepareDownload" possui dois callbacks que são invocados dependendo do resultado da preparação de um download:
+
+```swift
+successCallback: { in
+ ...
+}
+```
+É chamado quando a preparação do download obteve sucesso e uma SambaDownloadRequest é retornada via parâmetro contendo dados da media em questão:
+
+```java
+errorCallback: { in
+ ...
+}
+```
+É chamado quando a preparação do download falhou.
+
+##### 2.1.3 Manipulando uma SambaDownloadRequest
+
+Após a preparação de um download, a SambaDownloadRequest retornada pelo callback "successCallback:" já possui as informações necessárias para o usuário iniciar um download. Abaixo os atributos da classe com as respectivas descrições:
+
+```swift
+
+public class SambaDownloadRequest {
+    
+    public var mediaId: String // ID da media para download
+    public var projectHash: String // Project Hash da media para download
+    public var drmToken: String? // DRM token para medias protegidas
+    
+    public var sambaMedia: SambaMedia? // Instância de SambaMedia para o ID passado em "mediaId"
+
+    
+    public var sambaVideoTracks: [SambaTrack]? // Lista de resoluções de video disponíveis para download 
+    public var sambaAudioTracks: [SambaTrack]? // Lista de faixas de audio disponíveis para download 
+    public var sambaSubtitles: [SambaSubtitle]? // Lista de legendas disponíveis para download representadas por SambaSubtitle
+    
+    
+    public var sambaTrackForDownload: SambaTrack?  Resolução de video ou faixa de áudio para se efetuar o download
+    public var sambaSubtitleForDownload: SambaSubtitle? Legenda para se efetuar o download
+    
+}
+
+```
