@@ -38,11 +38,11 @@ Abaixo segue os passos necessários para utilizar o Offline Playback:
 
 #### 1.1 Atualizar SDK SambaPlayer
 
-Para utilizar o playback offline é necessário utilizar uma versão igual ou superior a "2.0.0" do player:
+Para utilizar o playback offline é necessário utilizar uma versão igual ou superior a "2.0.1" do player:
 
 ```txt
 
-github "sambatech/player_sdk_ios" ~> 2.0.0
+github "sambatech/player_sdk_ios" ~> 2.0.1
 
 ```
 
